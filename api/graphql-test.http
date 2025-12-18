@@ -1,0 +1,55 @@
+### This should test on url
+@host = http://localhost:3002/graphql
+@contentType = application/json
+
+### 1. Get all tasks
+POST {{host}}
+Content-Type: {{contentType}}
+X-Request-Type: GraphQL
+
+query {
+  tasks {
+    id
+    title
+    status
+    description
+    progress
+    completed
+  }
+}
+
+### 2. Update task status
+
+POST {{host}}
+Content-Type: {{contentType}}
+X-Request-Type: GraphQL
+
+mutation {
+  updateTask(id: "1", input: {
+    status: "DONE",
+    progress: 100,
+    completed: true
+  }) {
+    id
+    status
+    progress
+    completed
+  }
+}
+
+### 3. Update task details
+
+POST {{host}}
+Content-Type: {{contentType}}
+X-Request-Type: GraphQL
+
+mutation {
+  updateTask(id: "2", input: {
+    title: "Update Frontend to use REST",
+    description: "Switching from GraphQL to REST API calls"
+  }) {
+    id
+    title
+    description
+  }
+}

@@ -1,0 +1,28 @@
+type Task {
+    id: ID!
+    title: String!
+    description: String!
+    status: String!
+    completed: Boolean!
+    date: String!
+    progress: Int!
+    emoji: String!
+    profileImage: String
+    image: String
+}
+
+input UpdateTaskInput {
+    title: String
+    description: String
+    status: String
+    completed: Boolean
+    progress: Int
+}
+
+type Query {
+    tasks: [Task!]!
+}
+
+type Mutation {
+    updateTask(id: ID!, input: UpdateTaskInput!): Task
+}
