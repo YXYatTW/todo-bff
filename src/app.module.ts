@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { HttpModule } from '@nestjs/axios'; // 用于发 HTTP 请求
+
 import { TasksModule } from './tasks/tasks.module';
 import { join } from 'path';
 
@@ -15,7 +15,6 @@ import { join } from 'path';
         outputAs: 'class', //ts-morph
       },
     }),
-    // 2. 导入任务模块
     TasksModule,
   ],
 })
