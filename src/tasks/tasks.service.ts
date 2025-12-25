@@ -2,7 +2,7 @@
 import { Injectable } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
-import type { UpdateTaskInput } from '../graphql';
+import { Task, UpdateTaskInput } from '../graphql';
 
 @Injectable()
 export class TasksService {
@@ -11,16 +11,19 @@ export class TasksService {
 
   constructor(private readonly httpService: HttpService) {}
 
-  async findAll() {
+  async findAll(): Promise<Task[]> {
     const response = await firstValueFrom(
-      this.httpService.get(`${this.BACKEND_BASE_URL}/tasks`),
+      this.httpService.get<Task[]>(`${this.BACKEND_BASE_URL}/tasks`),
     );
     return response.data;
   }
 
-  async updateTask(id: string, input: UpdateTaskInput) {
+  async updateTask(id: string, input: UpdateTaskInput): Promise<Task | null> {
     const response = await firstValueFrom(
-      this.httpService.patch(`${this.BACKEND_BASE_URL}/tasks/${id}`, input),
+      this.httpService.patch<Task>(
+        `${this.BACKEND_BASE_URL}/tasks/${id}`,
+        input,
+      ),
     );
     return response.data;
   }
