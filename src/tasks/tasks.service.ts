@@ -3,26 +3,24 @@ import { Injectable } from '@nestjs/common';
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
 import type { UpdateTaskInput } from '../graphql';
-// NestJS 的 HttpService 返回的是 Observable (RxJS)，
-// 我们需要用 firstValueFrom 把它转成 Promise，
-// 因为 GraphQL Resolver 更喜欢 Promise。
 
 @Injectable()
 export class TasksService {
-  private readonly BACKEND_URL = 'http://localhost:3001/tasks'; //TODO: 后端 REST API 的 URL
+  private readonly BACKEND_BASE_URL =
+    process.env.BACKEND_URL || 'http://localhost:3001';
 
   constructor(private readonly httpService: HttpService) {}
 
   async findAll() {
     const response = await firstValueFrom(
-      this.httpService.get(this.BACKEND_URL),
+      this.httpService.get(`${this.BACKEND_BASE_URL}/tasks`),
     );
     return response.data;
   }
 
   async updateTask(id: string, input: UpdateTaskInput) {
     const response = await firstValueFrom(
-      this.httpService.patch(`${this.BACKEND_URL}/${id}`, input),
+      this.httpService.patch(`${this.BACKEND_BASE_URL}/tasks/${id}`, input),
     );
     return response.data;
   }
